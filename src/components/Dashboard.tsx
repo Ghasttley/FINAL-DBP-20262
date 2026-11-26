@@ -3,10 +3,12 @@ import { useNavigate } from "react-router-dom";
 import api from "../api";
 
 interface Dashboard {
+    id: number;
 	name: string;
 	edificio: string;
 	piso: number;
 	estado: string;
+    descripcion: string;
 }
 
 export default function Dashboard() {
@@ -54,29 +56,31 @@ export default function Dashboard() {
 			<h1 className="text-2xl font-bold mb-4">Mis Tickets</h1>
 			
 			{dashboard.length === 0 ? (
-				<p>No tiene tickets operaciones.</p>
+				<p>No tiene tickets.</p>
 			) : (
 				<div className="w-full overflow-x-auto">
 					<table className="w-full text-left border-collapse bg-white rounded-lg overflow-hidden shadow-md">
 						<thead className="bg-slate-200">
 							<tr>
-								<th className="p-3">ID Reserva</th>
-								<th className="p-3">Vuelo</th>
-								<th className="p-3">Aerolínea</th>
-								<th className="p-3">Salida</th>
-								<th className="p-3">Acción</th>
+								<th className="p-3">ID</th>
+								<th className="p-3">Nombre</th>
+								<th className="p-3">Edificio</th>
+								<th className="p-3">Estado</th>
+								<th className="p-3">Descripción</th>
 							</tr>
 						</thead>
 						<tbody>
-							{bookings.map((b) => (
-								<tr key={b.id} className="border-b">
-									<td className="p-3">{b.id}</td>
-									<td className="p-3">{b.flightNumber}</td>
-									<td className="p-3">{b.airlineName}</td>
-									<td className="p-3">{new Date(b.estDepartureTime).toLocaleString()}</td>
+							{dashboard.map((d) => (
+								<tr key={d.id} className="border-b">
+									<td className="p-3">{d.id}</td>
+									<td className="p-3">{d.name}</td>
+									<td className="p-3">{d.edificio}</td>
+                                    <td className="p-3">{d.piso}</td>
+                                    <td className="p-3">{d.estado}</td>
+                                    <td className="p-3">{d.descripcion}</td>
 									<td className="p-3">
 										<button 
-											onClick={() => navigate(`/bookings/${b.id}`)}
+											onClick={() => navigate(`/locations/${d.id}`)}
 											className="text-blue-600 underline"
 										>
 											Ver detalle

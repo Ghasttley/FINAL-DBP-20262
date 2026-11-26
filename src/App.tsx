@@ -7,7 +7,7 @@ import Login from "./components/Login";
 import Dashboard from "./components/Dashboard";
 import LocationList from "./components/LocationList";
 import TicketManagement from "./components/TicketManagement";
-import TicketDetail from "./components/TicketDetail";
+import TicketDetail from "./components/DashboardDetail";
 
 function ProtectedRoute({ children }: { children: React.ReactNode }) {
 	const token = localStorage.getItem("token");
@@ -31,12 +31,10 @@ export default function App() {
 				
 				<Route path="/login" element={<Login />} />
 				<Route path="/register" element={<Register />} />
-				
-				<Route path="/locations" element={<ProtectedRoute><FlightList /></ProtectedRoute>} />
-				<Route path="/flights/book" element={<ProtectedRoute><FlightBooking /></ProtectedRoute>} />
-				<Route path="/dashboard" element={<ProtectedRoute><ReserveList /></ProtectedRoute>} />
-				<Route path="/locations/:id" element={<ProtectedRoute><BookingDetail /></ProtectedRoute>} />
-        <Route path="/locations/:id/tickets" element={<ProtectedRoute> ... </ProtectedRoute>}
+
+        <Route path="/locations" element={<ProtectedRoute> <Dashboard /> </ProtectedRoute>} />
+				<Route path="/locations/:id" element={<ProtectedRoute><DashboardDetail /></ProtectedRoute>} />
+        <Route path="/locations/:id/tickets" element={<ProtectedRoute> <OperationList /> </ProtectedRoute>} />
 
 				<Route path="*" element={<h1 className="text-2xl p-4 text-center">404 - Not Found</h1>} />
 			</Routes>
