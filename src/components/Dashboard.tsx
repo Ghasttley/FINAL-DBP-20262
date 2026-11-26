@@ -155,10 +155,10 @@ export default function Dashboard() {
 													onClick={() => handleDashboard(d.id)}
 													className="bg-blue-600 text-white px-4 py-1 rounded cursor-pointer hover:bg-blue-700"
 												>
-													Reserve
+													View
 												</button>
 											) : (
-												<span className="text-gray-500 text-sm italic">Log in to book</span>
+												<span className="text-gray-500 text-sm italic">Log in to do that</span>
 											)}
 										</td>
 									</tr>
